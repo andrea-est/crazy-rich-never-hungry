@@ -16,7 +16,6 @@ This repository has the files the course asks to submit with the code and data: 
 - `sas-viya/NOT_USED.txt` — SAS Viya was not used. The visuals are Tableau.
 - `sigconf-revised.tex` — ACM sigconf source, with the figures it includes.
 - `presentation/demo-script.md` — the 10-minute script. It matches the paper.
-- `report/ai-use-log.md` — the disclosure behind the note in the paper.
 - `report/audience-worksheets.md` — the two audiences used in the dashboards and the talk.
 
 ## Data
@@ -49,5 +48,3 @@ If a public view does not render, open the `.twb` locally. The sheets are the sa
 ## Report
 
 Compile `sigconf-revised.tex` with pdfLaTeX on the ACM acmart sigconf template. `acmart.cls` is not in this folder. Upload the `.tex` file together with `singapore-hawker.jpeg`, `eda-1.png`, `eda-2.png`, `eda-3.png`, and the `presentation/` figures the source includes. The course limit is 10–12 pages including figures and references. The copy compiled before these source edits was 9 pages, so recompile and check the count before you submit the PDF.
-
-AI use is disclosed in the paper and recorded in `report/ai-use-log.md`.
