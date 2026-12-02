@@ -40,7 +40,7 @@
       <connection class='federated'>
         <named-connections>
           <named-connection caption='wdi_singapore_ph_2000_2023' name='textscan.0sc84os0j2yx4y12essi21eq48su'>
-            <connection class='textscan' directory='C:/Users/PC/Documents/4CSE/Data Visualization/Course Project/data/clean' filename='wdi_singapore_ph_2000_2023.csv' password='' server='' />
+            <connection class='textscan' directory='data/clean' filename='wdi_singapore_ph_2000_2023.csv' password='' server='' />
           </named-connection>
         </named-connections>
         <relation connection='textscan.0sc84os0j2yx4y12essi21eq48su' name='wdi_singapore_ph_2000_2023.csv' table='[wdi_singapore_ph_2000_2023#csv]' type='table'>
@@ -364,7 +364,7 @@
       <column-instance column='[Calculation_1631129722740743]' derivation='None' name='[none:Calculation_1631129722740743:nk]' pivot='key' type='nominal' />
       <column-instance column='[Country Name]' derivation='None' name='[none:Country Name:nk]' pivot='key' type='nominal' />
       <extract count='-1' enabled='true' object-id='' units='records' user-specific='false'>
-        <connection access_mode='readonly' authentication='auth-none' author-locale='en_US' class='hyper' dbname='C:/Users/PC/Documents/4CSE/Data Visualization/Course Project/data/wdi_singapore_ph_2000_2023.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='12/02/2026 02:31:44 PM' username='tableau_internal_user'>
+        <connection access_mode='readonly' authentication='auth-none' author-locale='en_US' class='hyper' dbname='data/wdi_singapore_ph_2000_2023.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='12/02/2026 02:31:44 PM' username='tableau_internal_user'>
           <relation name='Extract' table='[Extract].[Extract]' type='table' />
           <refresh>
             <refresh-event add-from-file-path='wdi_singapore_ph_2000_2023' increment-value='%null%' refresh-type='create' rows-inserted='144' timestamp-start='2026-12-02 14:31:42.746' />
@@ -666,7 +666,7 @@
       <connection class='federated'>
         <named-connections>
           <named-connection caption='correlations' name='textscan.0nifaub1awggb418aw19b1hls7gp'>
-            <connection class='textscan' directory='C:/Users/PC/Documents/4CSE/Data Visualization/Course Project/analysis/outputs' filename='correlations.csv' password='' server='' />
+            <connection class='textscan' directory='analysis/outputs' filename='correlations.csv' password='' server='' />
           </named-connection>
         </named-connections>
         <relation connection='textscan.0nifaub1awggb418aw19b1hls7gp' name='correlations.csv' table='[correlations#csv]' type='table'>
@@ -796,7 +796,7 @@
         </aliases>
       </column>
       <extract count='-1' enabled='true' object-id='' units='records' user-specific='false'>
-        <connection access_mode='readonly' authentication='auth-none' author-locale='en_US' class='hyper' dbname='C:/Users/PC/Documents/4CSE/Data Visualization/Course Project/data/correlations.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='12/02/2026 02:31:57 PM' username='tableau_internal_user'>
+        <connection access_mode='readonly' authentication='auth-none' author-locale='en_US' class='hyper' dbname='data/correlations.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='12/02/2026 02:31:57 PM' username='tableau_internal_user'>
           <relation name='Extract' table='[Extract].[Extract]' type='table' />
           <refresh>
             <refresh-event add-from-file-path='correlations' increment-value='%null%' refresh-type='create' rows-inserted='10' timestamp-start='2026-12-02 14:31:56.777' />

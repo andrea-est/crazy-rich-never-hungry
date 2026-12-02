@@ -5,6 +5,8 @@
 \setcopyright{none}
 \renewcommand\footnotetextcopyrightpermission[1]{}
 \pagestyle{plain}
+\acmConference[CS ELEC 3C]{CS ELEC 3C Final Course Project}{2 December 2026}{University of Santo Tomas, Manila, Philippines}
+\renewcommand{\shortauthors}{Estrella}
 
 % --- Global Line Wrapping & Overflow Prevention ---
 \emergencystretch=3em
@@ -122,7 +124,7 @@ To maintain analytical focus and depth, the following delimitations are establis
 \begin{enumerate}
     \item \textbf{Macro-Level Data Granularity:} The study is delimited to national macro-level WDI metrics and does not analyze firm-level trade contracts, real-time supply chain logistics, micro-level distribution, or household-level dietary quality and micronutrient intake.
     \item \textbf{FAO Modeled Undernourishment:} Undernourishment metrics rely on 3-year moving average probability density models from the FAO rather than direct annual census counts, smoothing out short-term economic or climate shocks \cite{fao2023sofi}.
-    \item \textbf{Missing Data and Threshold Lags:} The analysis accounts for a 3.5\% overall dataset null rate (35 of 1,008 cells), concentrated primarily in Singapore's undernourishment series---where rates fall below an approximate 2.5\% reporting threshold (\texttt{n.r.}), and reporting lags in 2023 Food Production Indices.
+    \item \textbf{Missing Data and Threshold Lags:} The analysis accounts for a 3.5\% overall dataset null rate (35 of 1,008 cells). Twenty-four of those nulls are Singapore's undernourishment series, which is blank in every year of the window. A printed 2.5 may mean prevalence below 2.5\%; these cells are blank, not a printed 2.5. The remaining nulls are undernourishment in 2000 for the five reporting economies and the 2023 food production index.
     \item \textbf{Indicator Metric Distinction:} WDI's \texttt{Food\_Imports\allowbreak\_Pct} is the food value share of merchandise imports, not the physical share of the national food supply (above 90\% for Singapore in the SFA sources already cited) \cite{sfa2022,worldbank2024}. In the project metadata for \texttt{TM.VAL.FOOD.ZS.UN} and \texttt{TX.VAL.FOOD.ZS.UN}, food covers SITC Rev.\ 3 sections 0 (food and live animals), 1 (beverages and tobacco), and 4 (animal and vegetable oils and fats), plus division 22 (oil seeds). The export share uses the same commodity list. A value share is not a volume and not a list of suppliers.
     \item \textbf{Policy Framework Alignment:} National agricultural modernization objectives for the Philippines are grounded in contemporary strategic policy frameworks \cite{pdp2023}, supplemented by civil society analysis \cite{irdf2025}.
 \end{enumerate}
@@ -223,7 +225,7 @@ The final merged dataset contains zero duplicate rows, a fully typed schema (Dat
 \section{Exploratory Data Analysis}
 \label{sec:eda}
 
-The exploratory data analysis phase provides a quantitative and visual inspection of the 24-year longitudinal panel dataset (144 country-year observations across 6 ASEAN economies from 2000 to 2023) \cite{worldbank2024}. Following course guidelines, this section establishes baseline statistics, distributional spreads, and preliminary visualizations (multi-line trajectories, box plots, and bivariate scatter plots) to evaluate core structural patterns prior to the audience visuals. No causal model is estimated.
+The exploratory data analysis phase provides a quantitative and visual inspection of the 24-year longitudinal panel dataset (144 country-year observations across the six ASEAN economies studied from 2000 to 2023) \cite{worldbank2024}. Following course guidelines, this section establishes baseline statistics, distributional spreads, and preliminary visualizations (multi-line trajectories, box plots, and bivariate scatter plots) to evaluate core structural patterns prior to the audience visuals. No causal model is estimated.
 
 \subsection{Univariate Summary Statistics}
 To evaluate baseline central tendencies across the core comparative pair (Singapore and the Philippines) and regional peers, summary metrics were computed across all seven indicators. Table~\ref{tab:eda-summary} presents the mean, standard deviation, minimum, and maximum values recomputed from the clean CSV with \texttt{analysis/compute\_stats.py}. The printed means and standard deviations match that script within ordinary rounding.
@@ -243,11 +245,13 @@ To evaluate baseline central tendencies across the core comparative pair (Singap
     \texttt{Agricultural\_\allowbreak Land\_\allowbreak Pct} & \% Land Area & 40.6\% (1.9\%) & 1.1\% (0.3\%) & 32.5\% (8.4\%) & [37.3\%, 42.7\%] \\
     \texttt{Agriculture\_\allowbreak Value\_\allowbreak Added\_\allowbreak Pct} & \% GDP Share & 12.2\% (1.9\%) & 0.04\% (0.02\%) & 12.2\% (4.0\%) & [8.8\%, 14.5\%] \\
     \texttt{Food\_\allowbreak Production\_\allowbreak Index} & Index (2014--16=100) & 91.5 (10.6) & 93.5 (23.2) & 90.1 (15.2) & [70.0, 102.0] \\
-    \texttt{Undernourishment\_\allowbreak Pct} & \% Population & 12.4\% (5.4\%) & < 2.5\% (n.r.) & 8.7\% (5.0\%) & [3.0\%, 18.5\%] \\
+    \texttt{Undernourishment\_\allowbreak Pct} & \% Population & 12.4\% (5.4\%) & not reported & 8.7\% (5.0\%) & [3.0\%, 18.5\%] \\
     \texttt{GDP\_\allowbreak Per\_\allowbreak Capita\_\allowbreak USD} & Current US\$ & \$2,322 (\$949) & \$50,000 (\$20,311) & \$4,544 (\$3,115) & [\$970, \$3,804] \\
     \bottomrule
 \end{tabularx}
 \end{table*}
+
+The 14.2\% entry is the pooled mean food-export share of Indonesia, Malaysia, Thailand, and Viet Nam, with a standard deviation of 4.8. It is not a Philippine food-import peak. The Philippine import share ranges from 6.5\% to 13.9\%. Singapore's undernourishment cell is blank, not a measured value below 2.5\%.
 
 \subsection{Multi-Line Trade Paths}
 Addressing \textbf{RQ1}, Figure~\ref{fig:eda-trade} maps the longitudinal trajectories of food import expenditure shares (\texttt{Food\_Imports\allowbreak\_Pct}) and export shares (\texttt{Food\_Exports\allowbreak\_Pct}) from 2000 to 2023.
@@ -295,6 +299,9 @@ Among the five reporting economies pooled, log GDP per capita and undernourishme
 \label{sec:analysis}
 
 The numbers in this section come from \texttt{analysis/compute\_stats.py} on \texttt{data/clean/wdi\_singapore\_ph\_2000\_2023.csv}. Standard deviations use the sample divisor. Undernourishment values are three-year averages, so adjacent years overlap. Correlations are descriptive. The panel is the six economies named above.
+
+\subsection{Audiences and the published dashboard}
+The course asks for the two intended audiences beside the polished views. They are a Philippine food-policy decision-maker and a food supply-chain professional. The same panel serves both. The difference is which comparison is placed first. The policy view leads with prevalence of undernourishment, log GDP per capita, and agricultural land, and it states on the screen that Singapore's undernourishment series is not reported. The supply-chain view leads with the Philippine food import share of merchandise imports, the step into 2008, and net trade, and it states on the screen that the share is a value share and that WDI has no supplier-level data. Heavier lines mark the Philippines and Singapore so the pair does not depend on color alone. Both views are published from the workbook \texttt{Crazy-Rich-Never-Hungry-final}: the policy view at \url{https://public.tableau.com/views/Crazy-Rich-Never-Hungry-final/Policy} and the supply-chain view at \url{https://public.tableau.com/views/Crazy-Rich-Never-Hungry-final/SupplyChain}.
 
 \subsection{Trade paths}
 Philippine food import share of merchandise imports was 7.0\% in 2000, 6.5\% in 2003 (the period low), 10.8\% in 2008, 12.0\% in 2019, 13.8\% in 2020, 13.9\% in 2022 (the period high), and 13.9\% in 2023. The 2008 step, up 3.5 percentage points from 2007, is the sharpest year-over-year move. Singapore's share stayed between 2.2\% and 4.1\%, and was 4.0\% in 2023. Viet Nam's food export share of merchandise exports fell from 25.3\% in 2000 to 9.4\% in 2023. These are value shares. They do not identify a supplier, a rice volume, or a cause. The years 2008, 2019, and 2022 are context marks on the Philippine path. Figure~\ref{fig:v3-trade} plots the three series for all six economies.
@@ -454,7 +461,7 @@ The limits are the six-economy panel, the 35 unimputed nulls, overlapping undern
 \section{Note on AI use}
 \label{sec:ai}
 
-A coding assistant was used to check the clean file against the raw downloads, recompute the descriptive statistics and correlations, scan wording, and draft Tableau steps. The author is responsible for the text, the figures, and the decision of which sources to cite. Statistics in this draft were checked against \texttt{analysis/outputs/}.
+A coding assistant was used to check the clean file against the raw downloads, recompute the descriptive statistics and correlations, scan wording, and draft Tableau steps. The author is responsible for the text, the figures, and the decision of which sources to cite. Statistics in this paper were checked against \texttt{analysis/outputs/}.
 
 \begin{thebibliography}{99}
 
@@ -463,12 +470,6 @@ Jennifer Clapp. 2017. Food self-sufficiency: Making sense of it, and when it mak
 
 \bibitem{fao2023sofi}
 FAO, IFAD, UNICEF, WFP, and WHO. 2023. \emph{The State of Food Security and Nutrition in the World 2023: Urbanization, agrifood systems transformation and healthy diets across the rural-urban continuum}. FAO, Rome, Italy. https://doi.org/10.4060/cc3017en
-
-\bibitem{fao2025asia}
-FAO, IFAD, UNEP, WFP, and WHO. 2025. \emph{Asia and the Pacific Regional Overview of Food Security and Nutrition 2025}. FAO, Bangkok, Thailand. https://doi.org/10.4060/cd7666en
-
-\bibitem{fao2026sofi}
-FAO, IFAD, UNICEF, WFP, and WHO. 2026. \emph{The State of Food Security and Nutrition in the World 2026}. FAO, Rome, Italy. https://doi.org/10.4060/cd8306en
 
 \bibitem{irdf2025}
 Integrated Rural Development Foundation. 2025. \emph{Philippine Food Security at a Crossroads: Urgent Action Demanded to Secure Our Rice Future}. Press Statement, IRDF, Manila, Philippines.

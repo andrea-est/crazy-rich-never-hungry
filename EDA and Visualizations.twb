@@ -22,7 +22,7 @@
       <connection class='federated'>
         <named-connections>
           <named-connection caption='wdi_singapore_ph_2000_2023' name='textscan.0sc84os0j2yx4y12essi21eq48su'>
-            <connection class='textscan' directory='C:/Users/PC/Documents/4CSE/Data Visualization/Course Project/data/clean' filename='wdi_singapore_ph_2000_2023.csv' password='' server='' />
+            <connection class='textscan' directory='data/clean' filename='wdi_singapore_ph_2000_2023.csv' password='' server='' />
           </named-connection>
         </named-connections>
         <relation connection='textscan.0sc84os0j2yx4y12essi21eq48su' name='wdi_singapore_ph_2000_2023.csv' table='[wdi_singapore_ph_2000_2023#csv]' type='table'>
