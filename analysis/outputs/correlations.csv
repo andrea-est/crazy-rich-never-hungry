@@ -1,0 +1,11 @@
+scope,x,y,n,pearson_r,spearman_rho
+"five reporting economies, pooled",Log_GDP_Per_Capita,Undernourishment_Pct,115,-0.8482748388692736,-0.8483486623776204
+Philippines,Log_GDP_Per_Capita,Undernourishment_Pct,23,-0.8662322976415545,-0.9980237154150198
+Indonesia,Log_GDP_Per_Capita,Undernourishment_Pct,23,-0.9181144368544946,-0.90156834842957
+Malaysia,Log_GDP_Per_Capita,Undernourishment_Pct,23,0.1090681933084229,-0.09925657319760939
+Thailand,Log_GDP_Per_Capita,Undernourishment_Pct,23,-0.957839821994967,-0.9503336094420831
+Viet Nam,Log_GDP_Per_Capita,Undernourishment_Pct,23,-0.9928380406724074,-1.0
+Philippines,Undernourishment_Pct,Food_Imports_Pct,23,-0.8429119667250234,-0.8952569169960475
+Philippines,Undernourishment_Pct,Food_Production_Index,22,-0.7930974226290814,-0.9130434782608697
+Philippines,Undernourishment_Pct,Agricultural_Land_Pct,23,-0.8416713250999089,-0.9948110014596533
+Philippines,Undernourishment_Pct,Log_GDP_Per_Capita,23,-0.8662322976415545,-0.9980237154150198
