@@ -43,8 +43,4 @@ Published views, 2 December 2026:
 - Policy: https://public.tableau.com/views/Crazy-Rich-Never-Hungry-final/Policy
 - Supply chain: https://public.tableau.com/views/Crazy-Rich-Never-Hungry-final/SupplyChain
 
-If a public view does not render, open the `.twb` locally. The sheets are the same.
 
-## Report
-
-Compile `sigconf-revised.tex` with pdfLaTeX on the ACM acmart sigconf template. `acmart.cls` is not in this folder. Upload the `.tex` file together with `singapore-hawker.jpeg`, `eda-1.png`, `eda-2.png`, `eda-3.png`, and the `presentation/` figures the source includes. The course limit is 10–12 pages including figures and references. The copy compiled before these source edits was 9 pages, so recompile and check the count before you submit the PDF.
