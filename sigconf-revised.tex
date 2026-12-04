@@ -1,17 +1,18 @@
 \documentclass[sigconf]{acmart}
 
-% --- ACM Metadata Overrides for Clean Academic Submission ---
-\settopmatter{printacmref=false}
+% --- Clean ACM page, suitable for a portfolio PDF ---
+\settopmatter{printacmref=false,printccs=false,printfolios=true}
 \setcopyright{none}
 \renewcommand\footnotetextcopyrightpermission[1]{}
-\pagestyle{plain}
-\acmConference[CS ELEC 3C]{CS ELEC 3C Final Course Project}{2 December 2026}{University of Santo Tomas, Manila, Philippines}
 \renewcommand{\shortauthors}{Estrella}
 
 % --- Global Line Wrapping & Overflow Prevention ---
 \emergencystretch=3em
 \hyphenpenalty=500
 \exhyphenpenalty=500
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
 
 % --- Required Packages ---
 \usepackage{booktabs}
@@ -21,18 +22,34 @@
 \usepackage{amsmath}
 \usepackage{array}
 \usepackage{microtype}
+\usepackage{xurl}
 
-% Keep figures next to the paragraph that cites them without stretching the gaps.
+% One hairline frame for every figure. Same inset, same rule.
+\newcommand{\paperimg}[1]{%
+  \setlength{\fboxrule}{0.4pt}%
+  \setlength{\fboxsep}{2.5pt}%
+  \fbox{\includegraphics[width=\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax]{#1}}%
+}
+
+% Keep figures with the paragraph that cites them, with even space rather than a stretched page.
 \AtBeginDocument{%
   \raggedbottom
-  \setlength{\intextsep}{4pt plus 1pt minus 1pt}%
-  \setlength{\floatsep}{4pt plus 1pt minus 1pt}%
-  \setlength{\textfloatsep}{6pt plus 1pt minus 2pt}%
-  \setlength{\dblfloatsep}{6pt plus 1pt minus 2pt}%
-  \setlength{\dbltextfloatsep}{6pt plus 1pt minus 2pt}%
-  \setlength{\abovecaptionskip}{3pt}%
-  \setlength{\belowcaptionskip}{1pt}%
+  \setlength{\intextsep}{8pt plus 2pt minus 2pt}%
+  \setlength{\floatsep}{8pt plus 2pt minus 2pt}%
+  \setlength{\textfloatsep}{10pt plus 2pt minus 2pt}%
+  \setlength{\dblfloatsep}{10pt plus 2pt minus 2pt}%
+  \setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}%
+  \setlength{\abovecaptionskip}{5pt}%
+  \setlength{\belowcaptionskip}{2pt}%
   \setlength{\parskip}{0pt}%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \pagestyle{fancy}%
+  \fancyhf{}%
+  \fancyhead[C]{\footnotesize Estrella\quad\textbar\quad Food Supply Resilience, Six ASEAN Economies}%
+  \fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
 }
 
 \begin{document}
@@ -40,7 +57,7 @@
 % ==============================================================================
 % TITLE & AUTHOR METADATA
 % ==============================================================================
-\title{Crazy Rich, Never Hungry: Adapting Singapore's Food Supply Resilience to the Philippine Agrarian Context Within ASEAN}
+\title[Food Supply Resilience, Six ASEAN Economies]{Crazy Rich, Never Hungry: Adapting Singapore's Food Supply Resilience to the Philippine Agrarian Context Within ASEAN}
 
 \author{Andrea Helaena L. Estrella}
 \affiliation{%
@@ -62,6 +79,13 @@ Food security is fundamentally a question of access rather than local agricultur
 
 \maketitle
 \raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\footnotesize Estrella\quad\textbar\quad Food Supply Resilience, Six ASEAN Economies}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\thispagestyle{plain}
 
 % ==============================================================================
 % SECTION 1: INTRODUCTION AND THEORETICAL FRAMEWORK
@@ -73,10 +97,8 @@ Food security, as defined by the Food and Agriculture Organization (FAO) alongsi
 
 \begin{figure}[H]
   \centering
-  \setlength{\fboxrule}{0.5pt}
-  \setlength{\fboxsep}{1pt}
-  \fbox{\includegraphics[width=\linewidth]{singapore-hawker.jpeg}}
-  \caption{\textit{A Singapore hawker centre. The photograph is a picture of dense urban food access. It is not evidence that meals are subsidized.}}
+  \paperimg{singapore-hawker.jpeg}
+  \caption{A Singapore hawker centre. The photograph is a picture of dense urban food access. It is not evidence that meals are subsidized.}
   \label{fig:hawker}
 \end{figure}
 
@@ -258,10 +280,8 @@ Addressing \textbf{RQ1}, Figure~\ref{fig:eda-trade} maps the longitudinal trajec
 
 \begin{figure}[H]
   \centering
-  \setlength{\fboxrule}{0.5pt}
-  \setlength{\fboxsep}{1pt}
-  \fbox{\includegraphics[width=\linewidth]{eda-1.png}}
-  \caption{\textit{Longitudinal food import expenditure share (top panel) and food export share (bottom panel) of merchandise trade across six ASEAN economies (2000--2023). Sourced from World Bank WDI \cite{worldbank2024}.}}
+  \paperimg{eda-1.png}
+  \caption{Longitudinal food import expenditure share (top panel) and food export share (bottom panel) of merchandise trade across six ASEAN economies (2000--2023). Sourced from World Bank WDI \cite{worldbank2024}.}
   \label{fig:eda-trade}
 \end{figure}
 
@@ -272,10 +292,8 @@ Addressing \textbf{RQ2}, Figure~\ref{fig:eda-boxplot} displays the 24-year distr
 
 \begin{figure}[H]
   \centering
-  \setlength{\fboxrule}{0.5pt}
-  \setlength{\fboxsep}{1pt}
-  \fbox{\includegraphics[width=\linewidth]{eda-2.png}}
-  \caption{\textit{24-year distributions of undernourishment prevalence (\% of population, top panel) and agricultural value added (\% of GDP, bottom panel) across the six ASEAN economies studied (2000--2023). Singapore has no box because the series is null, not because a 2.5 value was plotted \cite{fao2023sofi}.}}
+  \paperimg{eda-2.png}
+  \caption{24-year distributions of undernourishment prevalence (\% of population, top panel) and agricultural value added (\% of GDP, bottom panel) across the six ASEAN economies studied (2000--2023). Singapore has no box because the series is null, not because a 2.5 value was plotted \cite{fao2023sofi}.}
   \label{fig:eda-boxplot}
 \end{figure}
 
@@ -286,10 +304,8 @@ Addressing \textbf{RQ3}, Figure~\ref{fig:eda-scatter} presents the logarithmic s
 
 \begin{figure}[H]
   \centering
-  \setlength{\fboxrule}{0.5pt}
-  \setlength{\fboxsep}{1pt}
-  \fbox{\includegraphics[width=\linewidth]{eda-3.png}}
-  \caption{\textit{Bivariate scatter plot of \texttt{Log\_GDP\_Per\_Capita} versus \texttt{Undernourishment\_Pct} across reporting ASEAN economies (2000--2023), for the five reporting economies. Singapore is omitted because it is not reported. Malaysia does not follow the same slope.}}
+  \paperimg{eda-3.png}
+  \caption{Bivariate scatter plot of \texttt{Log\_GDP\_Per\_Capita} versus \texttt{Undernourishment\_Pct} across reporting ASEAN economies (2000--2023), for the five reporting economies. Singapore is omitted because it is not reported. Malaysia does not follow the same slope.}
   \label{fig:eda-scatter}
 \end{figure}
 
@@ -308,10 +324,8 @@ Philippine food import share of merchandise imports was 7.0\% in 2000, 6.5\% in 
 
 \begin{figure}[H]
   \centering
-  \setlength{\fboxrule}{0.5pt}
-  \setlength{\fboxsep}{1pt}
-  \fbox{\includegraphics[width=\linewidth]{presentation/V3-Trade-paths.png}}
-  \caption{\textit{Food import share, food export share, and net trade for the six ASEAN economies studied, 2000--2023. The heavier lines are the Philippines and Singapore. Net trade is the export share minus the import share, in percentage points. Source: World Bank WDI \cite{worldbank2024}.}}
+  \paperimg{presentation/V3-Trade-paths.png}
+  \caption{Food import share, food export share, and net trade for the six ASEAN economies studied, 2000--2023. The heavier lines are the Philippines and Singapore. Net trade is the export share minus the import share, in percentage points. Source: World Bank WDI \cite{worldbank2024}.}
   \label{fig:v3-trade}
 \end{figure}
 
@@ -320,19 +334,15 @@ Singapore's undernourishment series is not reported. Among the five that are, Ph
 
 \begin{figure}[H]
   \centering
-  \setlength{\fboxrule}{0.5pt}
-  \setlength{\fboxsep}{1pt}
-  \fbox{\includegraphics[width=\linewidth]{presentation/V5-Undernourishment-lines.png}}
-  \caption{\textit{Prevalence of undernourishment in the five reporting economies, 2001--2023. The heavier line is the Philippines. Malaysia stays near the printed floor. Singapore is not plotted. A printed 2.5 may mean below 2.5\%. The values are three-year averages \cite{worldbank2024}.}}
+  \paperimg{presentation/V5-Undernourishment-lines.png}
+  \caption{Prevalence of undernourishment in the five reporting economies, 2001--2023. The heavier line is the Philippines. Malaysia stays near the printed floor. Singapore is not plotted. A printed 2.5 may mean below 2.5\%. The values are three-year averages \cite{worldbank2024}.}
   \label{fig:v5-under}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \setlength{\fboxrule}{0.5pt}
-  \setlength{\fboxsep}{1pt}
-  \fbox{\includegraphics[width=\linewidth]{presentation/V2-PH-Import-Path.png}}
-  \caption{\textit{Philippine path of the food import share of merchandise imports against prevalence of undernourishment, 2001--2023. The gold marks are 2008, 2019, and 2022. They are context, not causes. Undernourishment is missing in 2000, so the path starts in 2001 \cite{worldbank2024}.}}
+  \paperimg{presentation/V2-PH-Import-Path.png}
+  \caption{Philippine path of the food import share of merchandise imports against prevalence of undernourishment, 2001--2023. The gold marks are 2008, 2019, and 2022. They are context, not causes. Undernourishment is missing in 2000, so the path starts in 2001 \cite{worldbank2024}.}
   \label{fig:v2-path}
 \end{figure}
 
@@ -359,10 +369,8 @@ Pooled across the five reporting economies, log GDP per capita and undernourishm
 
 \begin{figure}[H]
   \centering
-  \setlength{\fboxrule}{0.5pt}
-  \setlength{\fboxsep}{1pt}
-  \fbox{\includegraphics[width=\linewidth]{presentation/V1-Income-Path.png}}
-  \caption{\textit{Log GDP per capita and prevalence of undernourishment, five reporting economies, 2001--2023. One path per economy. Malaysia does not slope down with the other four. Singapore is not plotted. The horizontal axis is the natural log of current US dollars \cite{worldbank2024}.}}
+  \paperimg{presentation/V1-Income-Path.png}
+  \caption{Log GDP per capita and prevalence of undernourishment, five reporting economies, 2001--2023. One path per economy. Malaysia does not slope down with the other four. Singapore is not plotted. The horizontal axis is the natural log of current US dollars \cite{worldbank2024}.}
   \label{fig:v1-income}
 \end{figure}
 
@@ -388,64 +396,50 @@ Pooled across the five reporting economies, log GDP per capita and undernourishm
 
 \begin{figure}[H]
   \centering
-  \setlength{\fboxrule}{0.5pt}
-  \setlength{\fboxsep}{1pt}
-  \fbox{\includegraphics[width=\linewidth]{presentation/V4-Import-Share.png}}
-  \caption{\textit{Food import share of merchandise imports, 2000 and 2023. Both series rise, so the left point is 2000 and the right point is 2023 \cite{worldbank2024}.}}
+  \paperimg{presentation/V4-Import-Share.png}
+  \caption{Food import share of merchandise imports, 2000 and 2023. Both series rise, so the left point is 2000 and the right point is 2023 \cite{worldbank2024}.}
   \label{fig:v4-import}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \setlength{\fboxrule}{0.5pt}
-  \setlength{\fboxsep}{1pt}
-  \fbox{\includegraphics[width=\linewidth]{presentation/V4-Export-Share.png}}
-  \caption{\textit{Food export share of merchandise exports, 2000 and 2023. Both series rise, so the left point is 2000 and the right point is 2023 \cite{worldbank2024}.}}
+  \paperimg{presentation/V4-Export-Share.png}
+  \caption{Food export share of merchandise exports, 2000 and 2023. Both series rise, so the left point is 2000 and the right point is 2023 \cite{worldbank2024}.}
   \label{fig:v4-export}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \setlength{\fboxrule}{0.5pt}
-  \setlength{\fboxsep}{1pt}
-  \fbox{\includegraphics[width=\linewidth]{presentation/V4-Net-Trade.png}}
-  \caption{\textit{Net trade, export share minus import share, 2000 and 2023. A smaller value sits further left. Both 2023 points sit left of the 2000 points \cite{worldbank2024}.}}
+  \paperimg{presentation/V4-Net-Trade.png}
+  \caption{Net trade, export share minus import share, 2000 and 2023. A smaller value sits further left. Both 2023 points sit left of the 2000 points \cite{worldbank2024}.}
   \label{fig:v4-net}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \setlength{\fboxrule}{0.5pt}
-  \setlength{\fboxsep}{1pt}
-  \fbox{\includegraphics[width=\linewidth]{presentation/V4-Land.png}}
-  \caption{\textit{Agricultural land as a percent of land area, 2000 and 2023. The Philippines moves right. Singapore moves left \cite{worldbank2024}.}}
+  \paperimg{presentation/V4-Land.png}
+  \caption{Agricultural land as a percent of land area, 2000 and 2023. The Philippines moves right. Singapore moves left \cite{worldbank2024}.}
   \label{fig:v4-land}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \setlength{\fboxrule}{0.5pt}
-  \setlength{\fboxsep}{1pt}
-  \fbox{\includegraphics[width=\linewidth]{presentation/V4-Undernourishment.png}}
-  \caption{\textit{Prevalence of undernourishment, 2001 and 2023. The Philippine values are 18.5\% and 3.0\%. The 2023 point is the left one. Singapore is not reported \cite{worldbank2024}.}}
+  \paperimg{presentation/V4-Undernourishment.png}
+  \caption{Prevalence of undernourishment, 2001 and 2023. The Philippine values are 18.5\% and 3.0\%. The 2023 point is the left one. Singapore is not reported \cite{worldbank2024}.}
   \label{fig:v4-under}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \setlength{\fboxrule}{0.5pt}
-  \setlength{\fboxsep}{1pt}
-  \fbox{\includegraphics[width=\linewidth]{presentation/V4-Production.png}}
-  \caption{\textit{Food production index, 2000 and 2022. The right-hand point is 2022. The reference line is the 2014--2016 base of 100 \cite{worldbank2024}.}}
+  \paperimg{presentation/V4-Production.png}
+  \caption{Food production index, 2000 and 2022. The right-hand point is 2022. The reference line is the 2014--2016 base of 100 \cite{worldbank2024}.}
   \label{fig:v4-prod}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \setlength{\fboxrule}{0.5pt}
-  \setlength{\fboxsep}{1pt}
-  \fbox{\includegraphics[width=\linewidth]{presentation/V4-Log-GDP.png}}
-  \caption{\textit{Log GDP per capita, the natural log of current US dollars, 2000 and 2023. Both series rise, so the left point is 2000 and the right point is 2023 \cite{worldbank2024}.}}
+  \paperimg{presentation/V4-Log-GDP.png}
+  \caption{Log GDP per capita, the natural log of current US dollars, 2000 and 2023. Both series rise, so the left point is 2000 and the right point is 2023 \cite{worldbank2024}.}
   \label{fig:v4-loggdp}
 \end{figure}
 
